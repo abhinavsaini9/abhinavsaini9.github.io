@@ -1,0 +1,18 @@
+---
+layout: blog
+title: Blogs
+permalink: /blogs/
+description: Systems engineering, security research and CTF writeups by Abhinav Saini.
+---
+<div class="role">Abhinav Saini</div>
+<h1>Blogs<span>.</span></h1>
+{% for post in site.posts %}
+<a class="post" href="{{ post.url | relative_url }}">
+<div>
+<small>{{ post.date | date: "%B %-d, %Y" }}</small>
+<h2>{{ post.title | escape }}</h2>
+<p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 35 | escape }}</p>
+</div><span aria-hidden="true">→</span>
+</a>
+{% endfor %}
+<a class="post" href="https://github.com/abhinavsaini9/CTF_Writeups"><div><small>GitHub</small><h2>CTF writeup archive</h2><p>Challenge solutions from BatPwn, Tenable and ZionCTF.</p></div><span>↗</span></a>

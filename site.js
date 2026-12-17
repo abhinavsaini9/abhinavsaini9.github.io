@@ -12,6 +12,7 @@ toggle.onclick = () => {
   try { localStorage.mode = dark ? 'dark' : 'light' } catch {}
 }
 
+if (document.querySelector("#chip")) {
 // Project a square circuit board into an isometric view.
 const project = 'matrix(.866 .5 -.866 .5 0 0)'
 const square = (r,fill,rad=8) =>
@@ -56,3 +57,4 @@ ${plate(104,-40,8,'var(--plate)','var(--wire)',pins+square(82,'none'))}
 ${plate(76,-64,15,'url(#die)','#2348c5','<g stroke="#adc8ff">'+square(69,'none')+'</g>')}
 <g transform="translate(0 -65) ${project}" stroke="white" stroke-width="7"><path d="M-30-21l21 21-21 21M4 21h28"/></g>
 </g>`
+}

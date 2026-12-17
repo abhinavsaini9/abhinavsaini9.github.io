@@ -15,7 +15,7 @@ layout: null
 <body id="top">
 <header><div class="wrap">
 <a class="logo" href="#top" aria-label="Abhinav Saini home">AS<span>_</span></a>
-<nav><a href="#experience">Experience</a><a href="#research">Research</a><a href="#writeups">Blog</a></nav>
+<nav><a href="#experience">Experience</a><a href="#research">Research</a><a href="/blogs/">Blogs</a></nav>
 <button aria-label="Switch to dark mode" id="theme"><svg viewBox="0 0 24 24"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg></button>
 </div></header>
 <main class="wrap">
@@ -62,15 +62,6 @@ layout: null
 <h4>IIT Roorkee · B.Tech. in Computer Science and Engineering</h4>
 <p>I implemented Kyber using the number theoretic transform and measured how much time and memory it took to generate keys, encrypt and decrypt messages.</p></article>
 </div></section>
-<section id="writeups"><h2>Blog &amp; writeups</h2><div>
-{% for post in site.posts %}
-<details id="post-{{ post.slug | escape }}">
-<summary>{{ post.title | escape }} <small>{{ post.date | date: "%b %d, %Y" }}</small></summary>
-<div class="entry">{{ post.content }}</div>
-</details>
-{% endfor %}
-<a class="post" href="https://github.com/abhinavsaini9/CTF_Writeups"><div><h3>CTF writeup archive</h3><p>Challenge solutions from BatPwn, Tenable and ZionCTF.</p></div><span>↗</span></a>
-</div></section>
 </main>
-<footer class="wrap"><a href="mailto:abhinavsaini910@gmail.com">abhinavsaini910@gmail.com</a><a href="editor.html">+ Add blog post</a><a href="#top">Back to top ↑</a></footer>
+<footer class="wrap"><a href="mailto:abhinavsaini910@gmail.com">abhinavsaini910@gmail.com</a><a href="#top">Back to top ↑</a></footer>
 </body></html>
