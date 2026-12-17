@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>New blog post · Abhinav Saini</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap writer">
+<a href="./#writeups">← Blog &amp; writeups</a>
+<h1>New blog post</h1>
+<p>Write in Markdown. Only people with repository access can publish. Save a copy before leaving this page.</p>
+<form>
+<label>Title<input id="title" required maxlength="150" placeholder="Give your post a title"></label>
+<label>Post<textarea id="body" required rows="14" placeholder="Start writing…"></textarea></label>
+<p>Copy your post, then open GitHub. Paste into the file editor and choose <strong>Commit changes</strong> on main. The blog updates after GitHub Pages rebuilds.</p>
+<div class="actions">
+<button class="primary" type="submit">Copy post</button>
+<a id="github" target="_blank" rel="noopener noreferrer" hidden>Open GitHub editor ↗</a>
+<button type="button" id="save">Save .md file ↓</button>
+</div>
+<output aria-live="polite"></output>
+</form>
+</main>
+<style>#github[hidden]{display:none}</style>
+<script>
+const form=document.querySelector('form'), titleField=document.querySelector('#title'),
+bodyField=document.querySelector('#body'), github=document.querySelector('#github'),
+statusText=document.querySelector('output')
+form.oninput=()=>{github.hidden=true;statusText.textContent=''}
+function draft(){
+  const title=titleField.value.trim()
+  if(!form.reportValidity()||!title||!bodyField.value.trim()){
+    statusText.textContent='Enter both a title and a post.'
+    return
+  }
+  const day=new Date().toISOString().slice(0,10)
+  const slug=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,75).replace(/^-|-$/g,'')||'post'
+  const file=day+'-'+slug+'-'+Date.now().toString(36)+'.md'
+  const text=['---','layout: default','title: '+JSON.stringify(title),'date: '+day+' 00:00:00 +0000','---','',bodyField.value,''].join('\n')
+  return {file,text}
+}
+form.onsubmit=async event=>{
+  event.preventDefault()
+  const post=draft()
+  if(!post)return
+  try{
+    await navigator.clipboard.writeText(post.text)
+    github.href='https://github.com/abhinavsaini9/abhinavsaini9.github.io/new/main?filename=_posts/'+post.file
+    github.hidden=false
+    statusText.textContent='Copied. Paste the full text into the new file on GitHub.'
+  }catch{
+    statusText.textContent='Clipboard unavailable. Save the Markdown file and upload it to _posts in the repository.'
+  }
+}
+document.querySelector('#save').onclick=()=>{
+  const post=draft()
+  if(!post)return
+  const link=document.createElement('a')
+  link.download=post.file
+  link.href=URL.createObjectURL(new Blob([post.text],{type:'text/markdown'}))
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+}
+</script>
+</body></html>

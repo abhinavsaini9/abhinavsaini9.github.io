@@ -56,3 +56,26 @@ section{gap:28px;padding:42px 0}h3{font-size:20px}.line{flex-wrap:wrap;gap:2px 1
 @media(max-width:420px){nav{gap:12px;font-size:12px}.actions{font-size:13px;gap:4%}.primary{padding:11px 10px}.role{font-size:12px}small{font-size:11px}footer{flex-wrap:wrap}}
 @media(max-width:360px){.actions{flex-wrap:wrap;gap:14px}.logo{font-size:18px}nav{gap:9px}button{margin-left:6px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+footer{flex-wrap:wrap}
+details{padding:22px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+details:first-child{padding-top:0}
+details+.post{margin-top:22px}
+summary{cursor:pointer;font-size:21px;font-weight:600}
+summary::marker{color:var(--blue)}
+summary small{display:inline-block;margin-left:10px}
+#writeups>div{min-width:0}
+.entry{line-height:1.8}
+.entry>*{margin:1em 0}
+.entry a{display:inline;color:var(--blue);text-decoration:underline}
+.entry h2:before{content:none}
+.entry img{max-width:100%}
+.entry pre{padding:16px;background:var(--soft);overflow:auto}
+.writer{max-width:760px;padding:42px 0}
+.writer h1{font-size:40px}
+.writer a{color:var(--blue)}
+.writer label{display:block;margin:20px 0;font-weight:500}
+.writer input,.writer textarea{display:block;margin-top:6px;width:100%;border:1px solid var(--wire);border-radius:6px;padding:12px;background:var(--bg);color:inherit;font:inherit}
+.writer textarea{font:15px/1.65 var(--mono);resize:vertical}
+.writer button{margin:0;font:inherit}
+.writer .actions{flex-wrap:wrap;margin:20px 0}
+.writer output{display:block;margin:16px 0}
