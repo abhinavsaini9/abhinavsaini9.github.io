@@ -53,7 +53,7 @@ A GPU channel was necessary to observe the device's view of memory. It supplied 
 
 The relevant request is `NV_ESC_RM_MAP_MEMORY_DMA`, represented by `NVOS46` in the NVIDIA headers. Its status said `NV_ERR_INVALID_ARGUMENT`, but a device read through the requested virtual range returned a marker from the mapped object. An unmap reported success without removing that access.
 
-The challenge probe in `w250.c` kept the driver status separate from the `ioctl` return value. It then read the candidate address through the copy engine, even when the map status was nonzero. These selected lines show the check without the channel setup or later allocation steps:
+The challenge probe kept the driver status separate from the `ioctl` return value. It then read the candidate address through the copy engine, even when the map status was nonzero. These selected lines show the check without the channel setup or later allocation steps:
 
 ```c
 int fe = map57(ctlfd, sh.client, sh.dev, hVBig, hT, 0, SLOT,
@@ -144,4 +144,4 @@ The lesson from this challenge is a narrow one with broad consequences: a failed
 
 ### Research material
 
-This article draws on `NVproxy_writeup.pdf`, the local exploit-chain research notes and device logs, the DeepSeek draft `blog-stale-page-table-translation.md`, and the inspected NVIDIA `open-gpu-kernel-modules` source in `kernel-open/nvidia-uvm/uvm_map_external.c` and `uvm_api.h`. It reports observations from the challenge environment and does not claim the same behavior across other driver versions.
+The research took place in a HackTron challenge container running under gVisor with a Tesla T4 exposed through nvproxy. The host used NVIDIA driver 580.126.09 and CUDA 13.0. The sandboxed user had no Linux capabilities and could not open the protected host file. I built the exploit chain from captured NVIDIA requests, small RM and UVM probes, copy-engine marker reads, CUDA tests, and device logs. I checked the observed behavior against NVIDIA's SDK headers and open GPU kernel module source, along with gVisor's nvproxy forwarding rules. The RM mapping implementation was closed source, so its internal failure point remains an inference. The confirmed impact and measurements in this article apply to the challenge environment; I did not test other driver versions or configurations.
