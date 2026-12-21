@@ -7,6 +7,7 @@ description: Systems engineering, security research and CTF writeups by Abhinav 
 <div class="role">Abhinav Saini</div>
 <h1>Blogs<span>.</span></h1>
 {% for post in site.posts %}
+{% unless post.unlisted %}
 <a class="post" href="{{ post.url | relative_url }}">
 <div>
 <small>{{ post.date | date: "%B %-d, %Y" }}</small>
@@ -14,5 +15,6 @@ description: Systems engineering, security research and CTF writeups by Abhinav 
 <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 35 | escape }}</p>
 </div><span aria-hidden="true">→</span>
 </a>
+{% endunless %}
 {% endfor %}
 <a class="post" href="https://github.com/abhinavsaini9/CTF_Writeups"><div><small>GitHub</small><h2>CTF writeup archive</h2><p>Challenge solutions from BatPwn, Tenable and ZionCTF.</p></div><span>↗</span></a>
