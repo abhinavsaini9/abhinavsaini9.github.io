@@ -1,4 +1,5 @@
 ---
+social_image: /assets/nvproxy-social-card.png
 layout: blog
 title: "When a Failed GPU Map Remained Live: An NVProxy Sandbox Escape"
 description: "Research notes on a stale NVIDIA GPU translation, page reuse across RM and UVM, and the resulting host-memory read in a gVisor challenge."
