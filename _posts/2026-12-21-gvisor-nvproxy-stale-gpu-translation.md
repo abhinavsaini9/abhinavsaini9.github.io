@@ -2,8 +2,8 @@
 layout: blog
 title: "When a Failed GPU Map Remained Live: An NVProxy Sandbox Escape"
 description: "Research notes on a stale NVIDIA GPU translation, page reuse across RM and UVM, and the resulting host-memory read in a gVisor challenge."
-permalink: /preview/nvproxy-eb60a72dc57e/
-unlisted: true
+permalink: /blogs/nvproxy-stale-gpu-translation/
+unlisted: false
 ---
 
 > In a gVisor challenge, an NVIDIA mapping request returned an error while the GPU retained access. This article traces the observed failure, the source-level checks, and the resulting memory-read primitive.
